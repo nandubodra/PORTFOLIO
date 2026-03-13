@@ -1,0 +1,642 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutureVision | Premium Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+:root{
+--bg-color:#050505;
+--card-bg:rgba(255,255,255,0.05);
+--primary:#00f2ff;
+--secondary:#ff0055;
+--accent:#7000ff;
+--text-main:#ffffff;
+--text-muted:#a0a0a0;
+--glass-border:1px solid rgba(255,255,255,0.1);
+--glow:0 0 20px rgba(0,242,255,0.5);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Outfit',sans-serif;
+background:var(--bg-color);
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+width:100%;
+top:0;
+padding:20px 0;
+backdrop-filter:blur(10px);
+border-bottom:var(--glass-border);
+z-index:1000;
+}
+
+.nav-content{
+display:flex;
+justify-content:space-between;
+align-items:center;
+max-width:1200px;
+margin:auto;
+padding:0 20px;
+}
+
+.logo{
+font-size:1.8rem;
+font-weight:800;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:var(--primary);
+}
+
+.gradient-text{
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* HERO */
+
+#home{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero-content h1{
+font-size:5rem;
+margin-bottom:20px;
+}
+
+.hero-content p{
+font-size:1.3rem;
+color:var(--text-muted);
+margin-bottom:30px;
+}
+
+.btn{
+padding:15px 40px;
+border-radius:40px;
+border:none;
+cursor:pointer;
+font-weight:600;
+background:linear-gradient(45deg,var(--primary),var(--accent));
+color:white;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+box-shadow:var(--glow);
+}
+
+/* SECTIONS */
+
+section{
+padding:100px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+.section-title{
+font-size:3rem;
+text-align:center;
+margin-bottom:60px;
+}
+
+/* ABOUT */
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about-img img{
+width:500px;
+height: 500px;
+border-radius:50%;
+object-fit: cover;
+border:2px solid var(--primary);
+}
+
+.about-text p{
+color:var(--text-muted);
+margin-bottom:15px;
+line-height:1.7;
+}
+
+/* SKILLS */
+
+.skills-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.skill-card{
+background:var(--card-bg);
+padding:30px;
+border-radius:15px;
+border:var(--glass-border);
+transition:0.3s;
+}
+
+.skill-card:hover{
+transform:translateY(-10px);
+border-color:var(--primary);
+}
+
+.skill-card i{
+font-size:3rem;
+color:var(--primary);
+margin-bottom:20px;
+}
+
+.skill-bar-bg{
+width:100%;
+height:8px;
+background:#222;
+border-radius:10px;
+margin-top:10px;
+}
+
+.skill-bar-fill{
+height:100%;
+width:0;
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+border-radius:10px;
+transition:1.5s;
+}
+
+/* PROJECTS */
+
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+}
+
+.project-card{
+background:var(--card-bg);
+border-radius:20px;
+overflow:hidden;
+border:var(--glass-border);
+transition:0.4s;
+}
+
+.project-card:hover{
+transform:translateY(-10px);
+border-color:var(--secondary);
+}
+
+.project-img{
+height: 200px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:3rem;
+background:#222;
+}
+
+.project-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.project-info{
+padding:25px;
+}
+
+.tags span{
+font-size:0.8rem;
+padding:5px 10px;
+background:#222;
+border-radius:20px;
+margin-right:5px;
+}
+
+/* CONTACT */
+
+.contact-wrapper{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.contact-form{
+background:var(--card-bg);
+padding:30px;
+border-radius:20px;
+border:var(--glass-border);
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+.form-group input,
+.form-group textarea{
+width:100%;
+padding:12px;
+background:#111;
+border:1px solid #333;
+border-radius:10px;
+color:white;
+}
+
+.social-links{
+display:flex;
+gap:15px;
+margin-top:20px;
+}
+
+.social-btn{
+width:45px;
+height:45px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:#111;
+transition:0.3s;
+}
+
+.social-btn:hover{
+background:var(--primary);
+transform:rotate(360deg);
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:40px;
+border-top:var(--glass-border);
+color:var(--text-muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero-content h1{
+font-size:3rem;
+}
+
+.about-grid,
+.contact-wrapper{
+grid-template-columns:1fr;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<div class="nav-content">
+<img src="https://image2url.com/r2/default/files/1773233107898-bd35da61-c967-4ac4-9904-e22b8141730c.jpg" alt="NANDU brand logo." style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+
+<section id="home">
+<div class="hero-content">
+<h1>Hello... <span class="gradient-text">I'm Nandu Bodra</span></h1>
+<p>Java | DSA | Creative Web Development Learner</p>
+<a href="#projects" class="btn">View Projects</a>
+</div>
+</section>
+
+<section id="about">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about-grid">
+
+<div class="about-img">
+<img src="https://image2url.com/r2/default/files/1772900684565-1a5c289f-c0d7-4e19-bd87-cfa2c6321cdf.png">
+</div>
+
+<div class="about-text">
+<p>Passionate computer application learner with strong programming skills seeking opportunities to innovate and collaborate.</p>
+<p>I love coding, design and creating unique digital experiences.</p>
+<a href="#contact" class="btn">Let's Talk</a>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="section-title">Skills</h2>
+
+<div class="skills-container">
+
+ <div class="skill-card">
+<i class="fa-brands fa-java"></i>
+<h3>JAVA</h3>
+<div class="skill-bar-bg">
+<div class="skill-bar-fill" data-width="100%"></div>
+</div>
+</div>
+
+<div class="skill-card">
+<i class="fa-solid fa-diagram-project"></i>
+<h3>DSA</h3>
+<div class="skill-bar-bg">
+<div class="skill-bar-fill" data-width="70%"></div>
+</div>
+</div>
+
+<div class="skill-card">
+<i class="fa-brands fa-c"></i>
+<h3>C</h3>
+<div class="skill-bar-bg">
+<div class="skill-bar-fill" data-width="90%"></div>
+</div>
+</div>
+
+<div class="skill-card">
+<i class="fa-solid fa-code"></i>
+<h3>C++</h3>
+<div class="skill-bar-bg">
+<div class="skill-bar-fill" data-width="95%"></div>
+</div>
+</div>
+    
+<div class="skill-card">
+<i class="fa-brands fa-html5"></i>
+<h3>HTML</h3>
+<div class="skill-bar-bg">
+<div class="skill-bar-fill" data-width="95%"></div>
+</div>
+</div>
+
+<div class="skill-card">
+<i class="fa-brands fa-linux"></i>
+<h3>LINUX</h3>
+<div class="skill-bar-bg">
+<div class="skill-bar-fill" data-width="60%"></div>
+</div>
+</div>
+
+<div class="skill-card">
+<i class="fa-brands fa-css3-alt"></i>
+<h3>CSS</h3>
+<div class="skill-bar-bg">
+<div class="skill-bar-fill" data-width="90%"></div>
+</div>
+</div>
+
+<div class="skill-card">
+<i class="fa-brands fa-js"></i>
+<h3>JavaScript</h3>
+<div class="skill-bar-bg">
+<div class="skill-bar-fill" data-width="80%"></div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="section-title">Projects</h2>
+
+<div class="projects-grid">
+
+<div class="project-card">
+<div class="project-img">
+    <img src="https://image2url.com/r2/default/files/1773406089782-1940a74b-d273-4de6-a5fd-2f2884b05395.png" alt="Alarm-clock">
+</div>
+
+<div class="project-info">
+<h4>Alarm Clock App</h4>
+<p>Beautiful UI clock with alarms.</p>
+
+<a href="https://github.com/nandubodra/alarm-clock-web-app" target="_blank">
+Open Project
+</a>
+</div>
+
+</div>
+<div class="project-card">
+<div class="project-img">
+ <img src="https://image2url.com/r2/default/files/1773406119891-dfbe9aef-9a48-4b1b-921c-5998c8cd4b55.jpeg" alt="Web-Holi">
+</div>
+
+<div class="project-info">
+<h4>Holi Color Website</h4>
+<p>Interactive festival themed web design.</p>
+<a href="https://www.instagram.com/p/DVa9JUWkwIu/" target="_blank">
+Open Project
+</a>
+</div>
+
+</div>
+
+<div class="project-card">
+<div class="project-img">
+<img src="https://image2url.com/r2/default/files/1773313392129-2f978455-ba0b-4a5d-8386-bedb806ab88a.png" alt="Portfolio Website">
+</div>
+
+<div class="project-info">
+<h4>Portfolio Website</h4>
+<p>Modern animated personal portfolio.</p>
+<a href="http....link add" target="_blank">
+Open Project
+</a>
+</div>
+
+</div>
+
+<div class="project-card">
+<div class="project-img">
+<img src="https://image2url.com/r2/default/files/1773312980288-2ff14a59-6819-4b9b-b6b7-7e3574b6f0e1.png" alt="Snake">
+</div>
+
+<div class="project-info">
+<h4>Snake cursor</h4>
+<p>Snake Cursor Animation.</p>
+
+<a href="https://github.com/nandubodra/github/tree/9980a8a5b0ba9ab9380f53d0cdf060c036c3ef87/Snake%20cursor" target="_blank">
+Open Project
+</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="contact-wrapper">
+
+<div>
+
+<h3>Let's Work Together</h3>
+<p>Have a project idea? Send message.</p>
+
+<div class="social-links">
+
+<a href="https://www.instagram.com/leet._.coder/" class="social-btn">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="https://www.linkedin.com/in/nandu-bodra-324050377/" class="social-btn">
+<i class="fa-brands fa-linkedin"></i>
+</a>
+
+<a href="https://github.com/nandubodra" class="social-btn">
+<i class="fa-brands fa-github"></i>
+</a>
+
+</div>
+
+</div>
+
+<div class="contact-form">
+
+<form id="contactForm">
+
+<div class="form-group">
+<input type="text" name="name" placeholder="Your Name" required>
+</div>
+
+<div class="form-group">
+<input type="email" name="email" placeholder="Email" required>
+</div>
+
+<div class="form-group">
+<textarea name="message" rows="5" placeholder="Message"></textarea>
+</div>
+
+<button class="btn">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Nandu Portfolio
+</footer>
+<script> 
+    /* SKILL BAR ANIMATION */
+
+const skillBars=document.querySelectorAll(".skill-bar-fill")
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.width=entry.target.dataset.width
+
+}
+
+})
+
+})
+
+skillBars.forEach(bar=>observer.observe(bar))
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+
+
+/* EMAILJS INIT */
+
+(function(){
+emailjs.init("oK8FBITjfehUEzNyO")
+})();
+
+
+/* CONTACT FORM SUBMIT */
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+emailjs.sendForm(
+"service_s2ltli6",
+"template_2fh225u",
+this
+).then(function(){
+
+alert("Message Sent Successfully 🚀");
+
+}, function(error){
+
+alert("Failed to send message ❌");
+
+});
+
+});
+
+</script>
+</body>
+</html>
+
